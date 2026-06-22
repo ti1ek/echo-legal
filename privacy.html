@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Privacy Policy — Echo</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    max-width: 760px; margin: 0 auto; padding: 32px 20px 80px; color: #1c1c1e; background: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) { body { color: #e6e6e6; background: #0f0f10; } a { color: #4ea1ff; } }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin: 34px 0 8px; }
+  .meta { color: #888; font-size: 14px; margin-bottom: 8px; }
+  .lead { background: rgba(127,127,127,.08); border-radius: 12px; padding: 14px 16px; font-size: 15px; }
+  ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  a { color: #0a66ff; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 14px; }
+  th, td { border: 1px solid rgba(127,127,127,.3); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: rgba(127,127,127,.1); }
+  footer { margin-top: 48px; font-size: 13px; color: #888; border-top: 1px solid rgba(127,127,127,.2); padding-top: 16px; }
+</style>
+</head>
+<body>
+
+<h1>Privacy Policy</h1>
+<p class="meta">App: <strong>Echo</strong> &middot; Data controller: <strong>Tilek Koszhanov</strong> (individual developer)<br>
+Last updated: <strong>22 June 2026</strong></p>
+
+<p class="lead">Echo is built to be private. We do not require an account, we do not sell your data, and we do not include advertising, analytics SDKs, or tracking. Echo only listens when you tap to record — there is no background listening and no wake word. This policy explains exactly what data the App processes, why, and who it is shared with. It applies to the Echo iPhone app, its Apple Watch app, and the Control Center quick-launch.</p>
+
+<h2>1. Who we are</h2>
+<p>The App is provided by Tilek Koszhanov, an individual developer ("we", "us"). For any privacy question or request, contact <a href="mailto:koszhanov.tilek@icloud.com">koszhanov.tilek@icloud.com</a>.</p>
+
+<h2>2. What we process, and why</h2>
+<table>
+  <tr><th>Data</th><th>Purpose</th><th>Stored by us?</th></tr>
+  <tr>
+    <td><strong>Voice recording you capture</strong> (the short audio clip recorded while you hold or tap the microphone to speak a command)</td>
+    <td>To convert your speech into text so we can understand your request</td>
+    <td><strong>No</strong> — processed in transit only, not retained on our servers</td>
+  </tr>
+  <tr>
+    <td><strong>Transcribed text and parsed intent</strong> (the text of what you said, plus the structured request derived from it — e.g. a title, date or time)</td>
+    <td>To understand what reminder or calendar event you want and build a confirmation card</td>
+    <td><strong>No</strong> — processed in transit only, not retained on our servers</td>
+  </tr>
+  <tr>
+    <td><strong>Existing item hints</strong> (when you ask Echo to update something, a compact summary — such as the title — of the recently captured item you are editing)</td>
+    <td>To let the model match your follow-up to the right existing item</td>
+    <td><strong>No</strong> — processed in transit only, not retained on our servers</td>
+  </tr>
+  <tr>
+    <td><strong>Reminders &amp; Calendar entries Echo creates or updates</strong></td>
+    <td>To carry out the action you confirmed</td>
+    <td>Stored by <strong>Apple</strong> in your own Reminders and Calendar (on your device and your iCloud, if enabled); not uploaded to us</td>
+  </tr>
+  <tr>
+    <td><strong>Recently captured list &amp; app settings</strong> (your capture history shown in the app, chosen language, consent state, subscription status)</td>
+    <td>To show your recent captures and make the App work the way you set it up</td>
+    <td>Stored <strong>only on your device</strong> (and shared with the Watch app via Apple's connectivity); not uploaded to us</td>
+  </tr>
+  <tr>
+    <td><strong>Subscription identifier</strong> (a RevenueCat app user ID)</td>
+    <td>To verify that Echo Pro is unlocked by an active subscription</td>
+    <td>Handled by RevenueCat; we do not maintain our own account database</td>
+  </tr>
+</table>
+<p>We do <strong>not</strong> create user accounts, and we do not collect your name, email, contacts, photos, precise location, or browsing history through the App. Echo does <strong>not</strong> use geolocation or maps.</p>
+
+<h2>3. How recording works</h2>
+<p>The microphone is active <strong>only</strong> while you actively start a capture by tapping the microphone button (on iPhone, Apple Watch, or via the Control Center control), and only for the length of that command. Echo does <strong>not</strong> listen in the background, has <strong>no wake word</strong>, and does <strong>not</strong> transmit anything until you speak a command. Audio leaves your device only at the moment you ask Echo to process what you said.</p>
+
+<h2>4. How AI processing works (data flow)</h2>
+<p>When you record a command, the audio clip is sent over an encrypted (HTTPS) connection to <strong>our processing service</strong> (a serverless function hosted on Vercel, the "Echo proxy"). Our service forwards the audio to a <strong>third-party AI provider</strong> (currently <strong>OpenAI</strong>) for speech-to-text (<code>gpt-4o-transcribe</code>), then sends the resulting text to OpenAI again (<code>gpt-4o-mini</code>) to extract a structured request (the title, type, and any date or time). The structured result is returned to your device, where Echo computes exact dates and shows you a confirmation card. Your audio and text pass through our service to produce the result and are <strong>not stored</strong> by us afterwards.</p>
+<p>The AI provider processes your audio and text under its own API terms and privacy/data-usage policies. As of the date above, OpenAI states that data submitted via its API is not used to train its models by default. We do not control this third party; please review:</p>
+<ul>
+  <li>OpenAI: <a href="https://openai.com/policies/privacy-policy/">openai.com/policies/privacy-policy</a> and its API data-usage policy</li>
+</ul>
+
+<h2>5. Microphone, Reminders and Calendar permissions</h2>
+<p>iOS asks your permission before Echo can use the microphone and before it can read or write your Reminders and Calendar. Echo uses these permissions <strong>solely</strong> to (a) record the command you choose to speak, and (b) create or update the reminders and calendar events you confirm. Reminders and Calendar access stays on your device and in your own Apple account; the contents of your existing reminders and calendar are not sent to us, except for the short "item hint" described above when you explicitly ask Echo to update a recent capture. Without these permissions, the corresponding features cannot work.</p>
+
+<h2>6. Reminders without a time</h2>
+<p>A reminder created without a date or time will appear in your Reminders list but <strong>will not send you a notification</strong>. Echo's confirmation card therefore offers you a time (or an explicit "no reminder" option) so you can decide. You should not rely on Echo to alert you about anything time-critical unless you set a time and confirm it.</p>
+
+<h2>7. Subscriptions and payments</h2>
+<p>Purchases are processed by <strong>Apple</strong>; we never receive your card or payment details. Subscription status is managed through <strong>RevenueCat</strong>, which processes the subscription identifier described above to tell the App whether your subscription is active. See <a href="https://www.revenuecat.com/privacy/">RevenueCat's privacy policy</a> and <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>.</p>
+
+<h2>8. Who we share data with</h2>
+<p>We share data only with the service providers needed to run the App: the AI provider (OpenAI) for transcription and understanding your request; Vercel as our hosting/processing infrastructure; and Apple and RevenueCat for subscriptions. Reminders and calendar data is stored by Apple in your own account. We do <strong>not sell</strong> personal data and do not share it for advertising. We may disclose data if required by law or to protect our rights.</p>
+
+<h2>9. International transfers</h2>
+<p>Our providers may process data on servers located outside your country, including the United States. Where required, such transfers rely on appropriate safeguards (for example, the providers' standard contractual clauses).</p>
+
+<h2>10. Retention</h2>
+<p>We do not retain your audio, transcribed text, or parsed requests after producing a result. Your "Recently captured" list and settings remain on your device until you change them or delete the App. Reminders and calendar entries remain in your Apple account until you delete them.</p>
+
+<h2>11. Legal bases (EEA/UK users)</h2>
+<p>Where the GDPR or UK GDPR applies, we process data to <strong>perform our contract</strong> with you (turning your voice into reminders and events and managing subscriptions), based on your <strong>consent</strong> for voice and AI processing (which you give in the App before first use and can withdraw by not recording commands or by deleting the App), and based on our <strong>legitimate interests</strong> in keeping the service reliable and preventing abuse.</p>
+
+<h2>12. Your rights</h2>
+<p>Depending on where you live, you may have rights to access, correct, delete, or restrict processing of your personal data, to object, to portability, and to lodge a complaint with a supervisory authority. Because we do not maintain accounts and do not retain your audio or text, most data is held only on your device (and in your own Apple account) and can be removed by deleting it or deleting the App. For other requests, contact us at the email above and we will respond as required by law. California residents: we do not "sell" or "share" personal information as defined by the CCPA/CPRA.</p>
+
+<h2>13. Security</h2>
+<p>Data in transit is protected with encryption (HTTPS/TLS), our AI provider API key is kept on our server and is never shipped in the App (the App talks only to our proxy, protected by a secret token stored in the device Keychain), and we minimise what we collect and store. No method of transmission or storage is completely secure, so we cannot guarantee absolute security.</p>
+
+<h2>14. Children</h2>
+<p>The App is not directed to children under 13 (or the higher minimum age in your country), and we do not knowingly collect data from them. If you believe a child has provided us data, contact us and we will delete it.</p>
+
+<h2>15. Changes to this policy</h2>
+<p>We may update this policy from time to time. The "Last updated" date reflects the current version, and material changes will be shown in the App or on this page.</p>
+
+<h2>16. Contact</h2>
+<p>Tilek Koszhanov — <a href="mailto:koszhanov.tilek@icloud.com">koszhanov.tilek@icloud.com</a></p>
+
+<footer>
+  <p><a href="terms.html">Terms of Use</a> &middot; <a href="index.html">Home</a></p>
+  <p>&copy; 2026 Tilek Koszhanov. Echo.</p>
+</footer>
+
+</body>
+</html>
